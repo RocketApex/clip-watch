@@ -1,12 +1,12 @@
 import AppKit
 
 final class Indicator: NSObject, NSMenuDelegate {
-    private let item = NSStatusBar.system.statusItem(withLength: 76)
+    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let state = ClipboardState(board: .general)
     private let preview = NSMenuItem()
     private var timer: Timer?
     private var displayedAge: String?
-    private let ageFont = NSFont.monospacedDigitSystemFont(ofSize: 13, weight: .regular)
+    private let ageFont = NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .regular)
 
     func start() {
         let menu = NSMenu()
@@ -45,14 +45,16 @@ final class Indicator: NSObject, NSMenuDelegate {
     private func menuBarImage(symbol: String, age: String) -> NSImage {
         let icon = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
         let text = NSAttributedString(string: age, attributes: [.font: ageFont])
-        let image = NSImage(size: NSSize(width: 64, height: 18), flipped: false) { bounds in
+        // Reserve just the widest ordinary timer label so minute transitions stay steady.
+        let labelWidth = max(("59m" as NSString).size(withAttributes: [.font: ageFont]).width, text.size().width)
+        let image = NSImage(size: NSSize(width: 16 + ceil(labelWidth), height: 18), flipped: false) { bounds in
             if let icon {
-                let scale = min(16 / icon.size.width, 16 / icon.size.height)
+                let scale = min(14 / icon.size.width, 14 / icon.size.height)
                 let size = NSSize(width: icon.size.width * scale, height: icon.size.height * scale)
-                icon.draw(in: NSRect(x: (16 - size.width) / 2, y: (bounds.height - size.height) / 2,
+                icon.draw(in: NSRect(x: (14 - size.width) / 2, y: (bounds.height - size.height) / 2,
                                      width: size.width, height: size.height))
             }
-            text.draw(at: NSPoint(x: 20, y: floor((bounds.height - text.size().height) / 2)))
+            text.draw(at: NSPoint(x: 16, y: floor((bounds.height - text.size().height) / 2)))
             return true
         }
         image.isTemplate = true
