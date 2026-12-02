@@ -34,3 +34,15 @@ The check mark confirms a local read. The preview lets you identify which text
 the guest received. Clipboard sharing must already work in your VM or remote
 desktop client. To turn off the indicator, run
 `gnome-extensions disable clip-watch@rocketapex.com`.
+
+## macOS menu bar
+
+On a Mac with the Xcode Command Line Tools, run `./macos/install.sh` from
+the repository root. This builds and opens `~/Applications/Clip Watch.app`.
+Quit the running app from its menu before installing an update.
+
+Copy text after launch. The menu bar shows a check mark and the age in seconds
+when Clip Watch reads the new text. Click to preview the first 80 characters.
+To test Ubuntu → Mac, copy a distinct string in Ubuntu, switch to the Mac,
+and compare the preview with your first paste. Remote clipboard sharing must
+already be enabled. Clip Watch keeps the current preview in memory.
