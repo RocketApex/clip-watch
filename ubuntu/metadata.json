@@ -1,0 +1,7 @@
+{
+  "uuid": "clip-watch@rocketapex.com",
+  "name": "Clip Watch",
+  "description": "Shows when clipboard text becomes readable in this desktop session.",
+  "shell-version": ["46"],
+  "url": "https://github.com/RocketApex/clip-watch"
+}
