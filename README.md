@@ -4,7 +4,8 @@
 
 Clip Watch monitors the regular clipboard in your GNOME session. The panel
 icon briefly changes to a check mark when the extension reads text after a
-clipboard change. Click it to see a short preview. Only the current preview
+clipboard change. The panel shows elapsed seconds since that successful read (for
+example, `0s` or `12s`). The count clears while the next item is being read. Click it to see a short preview. Only the current preview
 is held in memory. Other applications can also change the clipboard.
 
 Run these commands from the repository root in the Ubuntu guest:
