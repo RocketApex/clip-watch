@@ -7,6 +7,16 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
+function formatAge(seconds) {
+    if (seconds < 60)
+        return `${seconds}s`;
+    if (seconds < 3600)
+        return `${Math.floor(seconds / 60)}m`;
+    if (seconds < 86400)
+        return `${Math.floor(seconds / 3600)}h`;
+    return `${Math.floor(seconds / 86400)}d`;
+}
+
 export default class ClipWatch extends Extension {
     enable() {
         this._button = new PanelMenu.Button(0, 'Clip Watch');
@@ -49,7 +59,7 @@ export default class ClipWatch extends Extension {
                 this._age.text = '0s';
                 this._timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => {
                     const seconds = Math.floor((GLib.get_monotonic_time() - readyAt) / 1_000_000);
-                    this._age.text = `${seconds}s`;
+                    this._age.text = formatAge(seconds);
                     if (seconds >= 2)
                         this._icon.icon_name = 'edit-paste-symbolic';
                     return GLib.SOURCE_CONTINUE;

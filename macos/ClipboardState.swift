@@ -29,3 +29,12 @@ final class ClipboardState {
         readyAt = ProcessInfo.processInfo.systemUptime
     }
 }
+
+func formatAge(_ seconds: Int) -> String {
+    switch seconds {
+    case ..<60: return "\(seconds)s"
+    case ..<3600: return "\(seconds / 60)m"
+    case ..<86400: return "\(seconds / 3600)h"
+    default: return "\(seconds / 86400)d"
+    }
+}
