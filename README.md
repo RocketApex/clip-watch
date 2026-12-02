@@ -1,14 +1,33 @@
-# clip-watch
+# Clip Watch
 
-## Ubuntu 24.04 with GNOME Shell 46
+Copy a command on your Mac, switch to your Ubuntu VM, and paste too soon, and the old command can still be on the clipboard. Clip Watch shows how many seconds have passed since the local desktop could read new clipboard text. Click the clipboard icon to check what arrived before you paste.
 
-Clip Watch monitors the regular clipboard in your GNOME session. The panel
-icon briefly changes to a check mark when the extension reads text after a
-clipboard change. The panel shows elapsed seconds since that successful read (for
-example, `0s` or `12s`). The count clears while the next item is being read. Click it to see a short preview. Only the current preview
-is held in memory. Other applications can also change the clipboard.
+Install Clip Watch on each desktop where you want an indicator. Your VM or remote desktop client handles clipboard sharing. Each indicator works independently.
 
-Run these commands from the repository root in the Ubuntu guest:
+## Get the source
+
+```sh
+git clone https://github.com/RocketApex/clip-watch.git
+cd clip-watch
+```
+
+Run the installation commands from this directory.
+
+## macOS
+
+You’ll need the Xcode Command Line Tools. Build and open the app with
+
+```sh
+./macos/install.sh
+```
+
+Copy some text and look for `0s` beside the clipboard icon in the menu bar. To open Clip Watch again later, launch `Clip Watch.app` from the Applications folder in your home directory.
+
+To update, choose **Quit Clip Watch** from its menu, run `git pull --ff-only` in your clone, then run the install script again. To remove it, quit the app and move `~/Applications/Clip Watch.app` to the Trash.
+
+## Ubuntu with GNOME Shell 46
+
+Install the extension for your user.
 
 ```sh
 extension_dir="$HOME/.local/share/gnome-shell/extensions/clip-watch@rocketapex.com"
@@ -16,33 +35,35 @@ mkdir -p "$extension_dir"
 cp ubuntu/metadata.json ubuntu/extension.js "$extension_dir/"
 ```
 
-Save your work, log out of the Ubuntu desktop, and log back in. Then run:
+Save your work, log out of the graphical desktop, and log back in. Then enable the indicator.
 
 ```sh
 gnome-extensions enable clip-watch@rocketapex.com
 ```
 
-### Check clipboard sharing in Fusion
+Copy some text and look for `0s` beside the clipboard icon in the top panel. To update, run `git pull --ff-only` in your clone, repeat the file-copy steps, then log out and back in.
 
-1. Copy `first` in Ubuntu.
-2. Copy `second` on the Mac and switch to Ubuntu.
-3. Before pasting, look for the check mark and click the icon to inspect the preview.
-4. If the preview reads `second`, paste into an empty terminal prompt and compare.
-   Leave the command unexecuted.
+To remove the extension, run
 
-The check mark confirms a local read. The preview lets you identify which text
-the guest received. Clipboard sharing must already work in your VM or remote
-desktop client. To turn off the indicator, run
-`gnome-extensions disable clip-watch@rocketapex.com`.
+```sh
+gnome-extensions disable clip-watch@rocketapex.com
+gnome-extensions uninstall clip-watch@rocketapex.com
+```
 
-## macOS menu bar
+## Try it between machines
 
-On a Mac with the Xcode Command Line Tools, run `./macos/install.sh` from
-the repository root. This builds and opens `~/Applications/Clip Watch.app`.
-Quit the running app from its menu before installing an update.
+Copy `first` in the destination desktop, then copy `second` on the other machine. Switch back and click the clipboard icon before pasting. When the preview shows `second`, paste into an empty terminal prompt and compare. Leave the text unexecuted.
 
-Copy text after launch. The menu bar shows a check mark and the age in seconds
-when Clip Watch reads the new text. Click to preview the first 80 characters.
-To test Ubuntu → Mac, copy a distinct string in Ubuntu, switch to the Mac,
-and compare the preview with your first paste. Remote clipboard sharing must
-already be enabled. Clip Watch keeps the current preview in memory.
+This check passed from macOS to an Ubuntu 24.04.5 LTS guest running GNOME on Wayland in VMware Fusion. The macOS app also built, launched, and passed local clipboard checks. The Ubuntu-to-Mac transfer in Fusion still needs a live check.
+
+## Clipboard privacy
+
+Clip Watch reads the full text when the regular clipboard changes and keeps a short preview in memory. The panel shows the age in seconds. Opening the menu makes the preview visible to anyone who can see your screen, including during screen sharing. A password or token can fit in that preview.
+
+The current version has no clipboard history, writes no clipboard text to disk, and sends no clipboard text over the network.
+
+## Feedback and license
+
+For bugs or suggestions, [open an issue](https://github.com/RocketApex/clip-watch/issues). Include your operating system, desktop or remote client, and a short example using dummy text. For security concerns, follow the [private reporting instructions](SECURITY.md).
+
+Clip Watch is available under the [MIT License](LICENSE).
