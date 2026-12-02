@@ -29,7 +29,7 @@ final class Indicator: NSObject, NSMenuDelegate {
     private func tick() {
         state.refresh()
         let seconds = state.readyAt.map { Int(ProcessInfo.processInfo.systemUptime - $0) }
-        let title = seconds.map { " \($0)s" } ?? ""
+        let title = seconds.map { " \(formatAge($0))" } ?? ""
         if item.button?.title != title || item.button?.image == nil {
             item.button?.title = title
             let symbol = seconds.map { $0 < 2 } == true ? "checkmark.circle" : "doc.on.clipboard"

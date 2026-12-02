@@ -1,6 +1,6 @@
 # Clip Watch
 
-Copy a command on your Mac, switch to your Ubuntu VM, and paste too soon, and the old command can still be on the clipboard. Clip Watch shows how many seconds have passed since the local desktop could read new clipboard text. Click the clipboard icon to check what arrived before you paste.
+Copy a command on your Mac, switch to your Ubuntu VM, and paste too soon, and the old command can still be on the clipboard. Clip Watch shows how long it’s been since this desktop last read new clipboard text. Click the clipboard icon to check what arrived before you paste.
 
 Install Clip Watch on each desktop where you want an indicator. Your VM or remote desktop client handles clipboard sharing. Each indicator works independently.
 
@@ -58,7 +58,7 @@ This check passed from macOS to an Ubuntu 24.04.5 LTS guest running GNOME on Way
 
 ## Clipboard privacy
 
-Clip Watch reads the full text when the regular clipboard changes and keeps a short preview in memory. The panel shows the age in seconds. Opening the menu makes the preview visible to anyone who can see your screen, including during screen sharing. A password or token can fit in that preview.
+Clip Watch reads the full text when the regular clipboard changes and keeps a short preview in memory. The panel shows elapsed time in seconds, minutes, hours, or days. Opening the menu makes the preview visible to anyone who can see your screen, including during screen sharing. A password or token can fit in that preview.
 
 The current version has no clipboard history, writes no clipboard text to disk, and sends no clipboard text over the network.
 
